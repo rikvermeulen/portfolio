@@ -21,6 +21,14 @@ const ALBUM_ICONS: Record<string, string> = {
   dog: "dog",
 };
 
+/** Album name (Supabase folder) → label shown in the album toggle. */
+const ALBUM_LABELS: Record<string, string> = {
+  apps: "Recent",
+  map: "Trips",
+  heart: "Loved",
+  dog: "Syb",
+};
+
 const isVideo = (url: string) => url.endsWith(".mp4");
 const capitalize = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1);
@@ -37,7 +45,7 @@ const Photos = ({ sizeKey, albums }: PhotosProps) => {
 
   const albumOptions: readonly ToggleOption[] = albumNames.map((name) => ({
     value: name,
-    label: capitalize(name),
+    label: ALBUM_LABELS[name] ?? capitalize(name),
     icon: ALBUM_ICONS[name],
   }));
 

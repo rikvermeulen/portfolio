@@ -5,7 +5,7 @@ import LiveTime from "@/components/LiveTime/index.ts";
 
 export default function Header() {
   return (
-    <header className="mb-10">
+    <header className="mb-10 pt-5 md:pt-6">
       <div className="main-container flex w-full justify-between">
         <Link
           aria-label="Rik Vermeulen — home"

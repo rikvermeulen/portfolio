@@ -140,6 +140,7 @@ const Plants = ({ sizeKey, plants, onRemind }: PlantsProps) => {
 
       <NudgeButton onRemind={onRemind} />
       <Drawer
+        backdropClassName="bg-ds-plant-done"
         description={selected?.scientificName}
         isOpen={selected !== null}
         onOpenChange={(open) => !open && setSelectedId(null)}
