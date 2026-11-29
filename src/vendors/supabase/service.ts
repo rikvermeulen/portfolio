@@ -54,11 +54,11 @@ async function fetchAllAlbums(): Promise<PhotoAlbums> {
 /**
  * Cached album listings. The `list` calls are real network round trips with no
  * Next cache integration, so without this all albums hit Supabase on every
- * dashboard render. Photos change rarely → 24h. The wrapped fn throws on
- * failure so errors aren't cached (mirrors the Steam/Planta services).
+ * dashboard render. 1h so new uploads show up the same day. The wrapped fn
+ * throws on failure so errors aren't cached (mirrors the Steam/Planta services).
  */
-const getCachedAlbums = unstable_cache(fetchAllAlbums, ["supabase-photos"], {
-  revalidate: 86400,
+const getCachedAlbums = unstable_cache(fetchAllAlbums, ["supabase-photos-v2"], {
+  revalidate: 3600,
   tags: ["photos"],
 });
 
