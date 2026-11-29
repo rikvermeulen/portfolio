@@ -29,6 +29,7 @@ export default function Drawer({
   footer,
   className,
   surfaceClassName,
+  backdropClassName,
 }: DrawerProps) {
   const reduceMotion = usePrefersReducedMotion();
   const dragControls = useDragControls();
@@ -43,12 +44,18 @@ export default function Drawer({
     <AnimatePresence>
       {isOpen && (
         <>
-          <button
+          <motion.button
+            animate={{ opacity: 1 }}
             aria-label="Close"
+            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
             onClick={close}
             tabIndex={-1}
             type="button"
-            className="absolute inset-0 z-20 cursor-default"
+            className={classnames(
+              "absolute inset-0 z-20 cursor-default",
+              backdropClassName,
+            )}
           />
 
           <motion.dialog
@@ -154,7 +161,7 @@ function DrawerHandle({ dragControls, onClose }: DrawerHandleProps) {
 /** Default title/description block, shown when no custom `header` is supplied. */
 function DrawerHeader({ title, description, titleId }: DrawerHeaderProps) {
   return (
-    <header className="shrink-0 px-5 pt-3 pb-4">
+    <header className="shrink-0 px-5 pt-5 pb-4">
       <p id={titleId} className="text-ds-heading">
         {title}
       </p>

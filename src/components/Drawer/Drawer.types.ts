@@ -30,6 +30,8 @@ export interface DrawerProps {
    * Set the matching text colour through `className`.
    */
   readonly surfaceClassName?: string;
+  /** Classes for the backdrop behind the sheet (the strip above it). Transparent by default. */
+  readonly backdropClassName?: string;
 }
 
 export interface DrawerHandleProps {
