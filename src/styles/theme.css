@@ -30,11 +30,7 @@
   --color-ds-mint: #dff5e7;
   --color-ds-mint-ink: #143224;
 
-  /* Plants: flat sage surface + deep-green ink (matches the Planta app) */
-  --color-ds-plant-surface: #e7ecdd;
-  --color-ds-plant-ink: #223d1e;
-
-  /* Plants: care-drawer sheet (keeps the original dark forest look) */
+  /* Plants: dark forest surface for the bento and the care drawer */
   --color-ds-forest-from: #2b552b;
   --color-ds-forest-to: #234823;
 
